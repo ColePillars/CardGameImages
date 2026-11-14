@@ -14,10 +14,12 @@ import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 public class DrawCards {
-    public DrawCards(String templateFileName, Rectangle typeRectangle, int typeFontSize, Rectangle symbolsRectangle, int symbolWidth, int symbolHeight, int symbolHorizontalPadding, Rectangle pointsRectangle, int pointsFontSize, Rectangle artRectangle, Rectangle nameRectangle, int nameFontSize, Rectangle textRectangle, int cardWidth, int cardHeight, int sheetWidth, int sheetHeight, int numberOfCardsWide, int numberOfCardsHigh, int numberOfCardsSheet, boolean createImageFiles, boolean createSheetFiles) {
-        this.templateFileName = templateFileName;
+    public DrawCards(String charmTemplateFileName, String bagTemplateFileName, Rectangle typeRectangle, int typeFontSize, Rectangle symbolsRectangle, int symbolWidth, int symbolHeight, int symbolHorizontalPadding, Rectangle pointsRectangle, int pointsFontSize, Rectangle artRectangle, Rectangle nameRectangle, int nameFontSize, Rectangle textRectangle, int cardWidth, int cardHeight, int sheetWidth, int sheetHeight, int numberOfCardsWide, int numberOfCardsHigh, int numberOfCardsSheet, boolean createImageFiles, boolean createSheetFiles) {
+        this.charmTemplateFileName = charmTemplateFileName;
+        this.bagTemplateFileName = bagTemplateFileName;
         this.typeRectangle = typeRectangle;
         this.typeFontSize = typeFontSize;
         this.symbolsRectangle = symbolsRectangle;
@@ -41,7 +43,8 @@ public class DrawCards {
         this.createSheetFiles = createSheetFiles;
     }
 
-    private final String templateFileName;
+    private final String charmTemplateFileName;
+    private final String bagTemplateFileName;
     private final Rectangle typeRectangle;
     private final int typeFontSize;
     private final Rectangle symbolsRectangle;
@@ -103,16 +106,23 @@ public class DrawCards {
     }
 
     void drawCard(Card card, Graphics cardGraphics) throws IOException {
-        if (card.getType().equals(Card.CardType.OTHER)) {
+        if (Objects.equals(card.getCardType(), Card.CardType.OTHER)) {
             cardGraphics.drawImage(ImageIO.read(new File("./input/" + card.getArtName() + ".png")), 0, 0, null);
         } else {
-            cardGraphics.drawImage(ImageIO.read(new File("./input/" + templateFileName)), 0, 0, null);
-            cardGraphics.setColor(new Color(238, 238, 236));
-            basicDrawText(cardGraphics, card.getTypeString(), typeRectangle, typeFontSize);
+            if (Objects.equals(card.getCardType(), Card.CardType.CHARM)) {
+                cardGraphics.drawImage(ImageIO.read(new File("./input/" + charmTemplateFileName)), 0, 0, null);
+            } else {
+                cardGraphics.drawImage(ImageIO.read(new File("./input/" + bagTemplateFileName)), 0, 0, null);
+            }
+
+            cardGraphics.setColor(new Color(46, 52, 54));
+            basicDrawText(cardGraphics, card.getCardTypeString(), typeRectangle, typeFontSize);
             drawSymbols(cardGraphics, card);
             basicDrawText(cardGraphics, card.getPoints(), pointsRectangle, pointsFontSize);
             basicDrawText(cardGraphics, card.getCardName(), nameRectangle, card.getNameFontSize().isEmpty() ? nameFontSize : Integer.parseInt(card.getNameFontSize()));
             drawArt(cardGraphics, card);
+
+            cardGraphics.setColor(new Color(238, 238, 236));
             wrapDrawText(cardGraphics, card, textRectangle);
         }
     }
@@ -169,7 +179,7 @@ public class DrawCards {
         }
 
         char[] symbolArray = card.getSymbols().toCharArray();
-        int symbolCount = card.getType().equals(Card.CardType.BAG) ? symbolArray.length : 1;
+        int symbolCount = Objects.equals(card.getCardType(), Card.CardType.BAG) ? symbolArray.length : 1;
         int horizontalOffset =
                 (int) (symbolsRectangle.getX()
                         + ((symbolsRectangle.getWidth() - symbolWidth) / 2)
@@ -178,7 +188,7 @@ public class DrawCards {
                 (int) (symbolsRectangle.getY()
                         + (symbolsRectangle.getHeight() - symbolHeight) / 2);
 
-        if (card.getType().equals(Card.CardType.BAG)) {
+        if (Objects.equals(card.getCardType(), Card.CardType.BAG)) {
             for (char symbol : symbolArray) {
                 g.drawImage(
                         ImageIO.read(new File("./input/symbol/" + symbol + "B.png")),
@@ -188,7 +198,7 @@ public class DrawCards {
 
                 horizontalOffset += symbolWidth + symbolHorizontalPadding;
             }
-        } else if (card.getType().equals(Card.CardType.CHARM)) {
+        } else if (Objects.equals(card.getCardType(), Card.CardType.CHARM)) {
             g.drawImage(
                     ImageIO.read(new File("./input/symbol/" + card.getSymbols() + "C.png")),
                     horizontalOffset,
@@ -202,7 +212,7 @@ public class DrawCards {
 
         if (!card.getArtName().isEmpty()) {
             art = ImageIO.read(new File("./input/art/" + card.getArtName() + ".png"));
-        } else if (card.getType().equals(Card.CardType.BAG)) {
+        } else if (Objects.equals(card.getCardType(), Card.CardType.BAG)) {
             art = ImageIO.read(new File("./input/bag.png"));
         } else {
             art = ImageIO.read(new File("./input/charm.png"));

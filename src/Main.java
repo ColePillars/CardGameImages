@@ -17,7 +17,8 @@ public class Main {
         Map<String, String> map = importImageProperties(args[0]);
 
         DrawCards drawCards = new DrawCards(
-                map.get("templateFileName"),
+                map.get("charmTemplateFileName"),
+                map.get("bagTemplateFileName"),
                 new Rectangle(
                         Integer.parseInt(map.get("typeRectangleX")),
                         Integer.parseInt(map.get("typeRectangleY")),
@@ -93,10 +94,10 @@ public class Main {
         try (CSVReader reader = new CSVReader(new FileReader("./input/" + fileName))) {
             String[] line;
             while ((line = reader.readNext()) != null) {
-                Card.CardType cardType = Card.getTypeFromString(line[0]);
+                Card.CardType cardType = Card.getCardTypeFromString(line[0]);
                 if (cardType.equals(Card.CardType.OTHER)
                         || (!line[0].isEmpty() && !line[1].isEmpty() && !line[2].isEmpty())) {
-                    cards.add(new Card(cardType, line[1], line[2], line[3], line[4], line[5], line[6], line[7], line[8]));
+                    cards.add(new Card(cardType, line[1], line[2], line[3], line[4], line[5], line[6], line[7], line[8], Card.getGameSizeFromString(line[9]), Card.getEffectTypeFromString(line[10])));
                 }
             }
         } catch (IOException | CsvValidationException e) {

@@ -1,5 +1,5 @@
 public class Card {
-    private CardType type;
+    private CardType cardType;
     private String points;
     private String symbols;
     private String artName;
@@ -8,9 +8,11 @@ public class Card {
     private String text;
     private String wrapLength;
     private String fontSize;
+    private GameSize gameSize;
+    private EffectType effectType;
 
     public Card(
-            CardType type,
+            CardType cardType,
             String points,
             String symbols,
             String artName,
@@ -18,8 +20,10 @@ public class Card {
             String nameFontSize,
             String text,
             String wrapLength,
-            String fontSize) {
-        this.type = type;
+            String fontSize,
+            GameSize gameSize,
+            EffectType effectType) {
+        this.cardType = cardType;
         this.points = points;
         this.symbols = symbols;
         this.artName = artName;
@@ -28,14 +32,16 @@ public class Card {
         this.text = text;
         this.wrapLength = wrapLength;
         this.fontSize = fontSize;
+        this.gameSize = gameSize;
+        this.effectType = effectType;
     }
 
-    public CardType getType() {
-        return type;
+    public CardType getCardType() {
+        return cardType;
     }
 
-    public void setType(CardType type) {
-        this.type = type;
+    public void setCardType(CardType cardType) {
+        this.cardType = cardType;
     }
 
     public String getPoints() {
@@ -86,14 +92,6 @@ public class Card {
         this.text = text;
     }
 
-    public String getFontSize() {
-        return fontSize;
-    }
-
-    public void setFontSize(String fontSize) {
-        this.fontSize = fontSize;
-    }
-
     public String getWrapLength() {
         return wrapLength;
     }
@@ -102,27 +100,83 @@ public class Card {
         this.wrapLength = wrapLength;
     }
 
-    public String getTypeString() {
-        if (type.equals(CardType.BAG)) {
-            return "B";
-        } else if (type.equals(CardType.CHARM)) {
-            return "C";
-        } else {
-            return "R";
+    public String getFontSize() {
+        return fontSize;
+    }
+
+    public void setFontSize(String fontSize) {
+        this.fontSize = fontSize;
+    }
+
+    public EffectType getEffectType() {
+        return effectType;
+    }
+
+    public void setEffectType(EffectType effectType) {
+        this.effectType = effectType;
+    }
+
+    public GameSize getGameSize() {
+        return gameSize;
+    }
+
+    public void setGameSize(GameSize gameSize) {
+        this.gameSize = gameSize;
+    }
+
+    public String getCardTypeString() {
+        switch (cardType) {
+            case BAG:
+                return "B";
+            case CHARM:
+                return "C";
+            default:
+                return "R";
         }
     }
 
-    public static CardType getTypeFromString(String string) {
-        if (string.equals("B")) {
-            return CardType.BAG;
-        } else if (string.equals("C")) {
-            return CardType.CHARM;
-        } else if (string.equals("O")) {
-            return CardType.OTHER;
-        } else {
-            return CardType.UNKNOWN;
+    public static CardType getCardTypeFromString(String string) {
+        switch (string) {
+            case "B":
+                return CardType.BAG;
+            case "C":
+                return CardType.CHARM;
+            case "O":
+                return CardType.OTHER;
+            default:
+                return CardType.UNKNOWN;
         }
     }
 
-    enum CardType {BAG, CHARM, OTHER, UNKNOWN}
+    public static GameSize getGameSizeFromString(String string) {
+        switch (string) {
+            case "S":
+                return GameSize.SINGLE_PLAYER;
+            case "M":
+                return GameSize.MULTI_PLAYER;
+            default:
+                return GameSize.UNKNOWN;
+        }
+    }
+
+    public static EffectType getEffectTypeFromString(String string) {
+        switch (string) {
+            case "N":
+                return EffectType.NONE;
+            case "E":
+                return EffectType.ENTERS;
+            case "S":
+                return EffectType.STATIC;
+            case "B":
+                return EffectType.BOTH;
+            default:
+                return EffectType.UNKNOWN;
+        }
+    }
+
+    public enum CardType {BAG, CHARM, OTHER, UNKNOWN}
+
+    public enum GameSize {SINGLE_PLAYER, MULTI_PLAYER, UNKNOWN}
+
+    public enum EffectType {NONE, ENTERS, STATIC, BOTH, UNKNOWN}
 }
