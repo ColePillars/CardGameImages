@@ -36,6 +36,23 @@ public class Card {
         this.effectType = effectType;
     }
 
+    @Override
+    public String toString() {
+        return "Card{" +
+                "cardType=" + cardType +
+                ", points='" + points + '\'' +
+                ", symbols='" + symbols + '\'' +
+                ", artName='" + artName + '\'' +
+                ", cardName='" + cardName + '\'' +
+                ", nameFontSize='" + nameFontSize + '\'' +
+                ", text='" + text + '\'' +
+                ", wrapLength='" + wrapLength + '\'' +
+                ", fontSize='" + fontSize + '\'' +
+                ", gameSize=" + gameSize +
+                ", effectType=" + effectType +
+                '}';
+    }
+
     public CardType getCardType() {
         return cardType;
     }
@@ -153,7 +170,11 @@ public class Card {
             case "S":
                 return GameSize.SINGLE_PLAYER;
             case "M":
-                return GameSize.MULTI_PLAYER;
+                return GameSize.MULTIPLAYER;
+            case "L":
+                return GameSize.MULTIPLAYER_LEFT;
+            case "R":
+                return GameSize.MULTIPLAYER_RIGHT;
             default:
                 return GameSize.UNKNOWN;
         }
@@ -176,7 +197,7 @@ public class Card {
 
     public enum CardType {BAG, CHARM, OTHER, UNKNOWN}
 
-    public enum GameSize {SINGLE_PLAYER, MULTI_PLAYER, UNKNOWN}
+    public enum GameSize {SINGLE_PLAYER, MULTIPLAYER, MULTIPLAYER_LEFT, MULTIPLAYER_RIGHT, UNKNOWN}
 
     public enum EffectType {NONE, ENTERS, STATIC, BOTH, UNKNOWN}
 }
